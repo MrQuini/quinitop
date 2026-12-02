@@ -1,0 +1,8 @@
+# системный мусор
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# локальные черновики
+*.bak
+*.tmp

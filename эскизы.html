@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuiniTOP — три эскиза первого экрана</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070505;
+    --panel:#0B0908;
+    --line:#2B211C;
+    --wire:#3A2E27;
+    --wire-soft:#241D19;
+    --text:#F4E9DC;
+    --muted:#B09A87;
+    --faint:#7A6A5C;
+    --accent:#EE7B33;
+    --font-display:"Oswald",sans-serif;
+    --font-text:"IBM Plex Sans",sans-serif;
+    --font-mono:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-text);font-size:16px;line-height:1.6}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  .topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  .topbar .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-family:var(--font-display);font-size:18px;letter-spacing:.05em}
+  .brand b{color:var(--accent);font-weight:600}
+  .topbar .mono{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+
+  .head{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--font-display);font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin:14px 0 18px}
+  .head p{max-width:62ch;color:var(--muted);margin:0}
+  .legend{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px;font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+  .legend i{display:inline-block;width:22px;height:8px;background:var(--wire);margin-right:8px;vertical-align:middle}
+  .legend .cta-key{background:var(--accent)}
+  .legend .img-key{background:var(--wire-soft);border:1px dashed var(--line)}
+
+  .sketch{padding:56px 0;border-bottom:1px solid var(--line)}
+  .sk-head{display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;margin-bottom:24px}
+  .sk-tag{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line);border-radius:2px;font-family:var(--font-display);font-size:26px;color:var(--accent)}
+  .sk-head h2{margin:0 0 6px;font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+  .sk-head p{margin:0;color:var(--muted);max-width:70ch}
+
+  /* ---- холст ---- */
+  .canvas{
+    position:relative;container-type:inline-size;overflow:hidden;
+    background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    aspect-ratio:16/10;
+  }
+  .canvas::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(to right,transparent 0,transparent calc(8.333% - 1px),rgba(244,233,220,.035) calc(8.333% - 1px),rgba(244,233,220,.035) 8.333%);
+  }
+  .frame{position:absolute;inset:0;padding:4.2cqw 4.4cqw;display:flex;flex-direction:column;z-index:1}
+
+  .w-nav{display:flex;align-items:center;justify-content:space-between;gap:2cqw;height:3.4cqw;flex:none}
+  .w-logo{width:13cqw;height:1.5cqw;background:var(--text);opacity:.85;border-radius:1px}
+  .w-links{display:flex;gap:2.2cqw;margin-left:auto;margin-right:2.4cqw}
+  .w-links i{display:block;width:6cqw;height:.7cqw;background:var(--wire);border-radius:1px}
+  .w-btn-sm{width:16cqw;height:2.9cqw;border:1px solid var(--line);border-radius:2px;position:relative}
+  .w-btn-sm::after{content:"";position:absolute;inset:35% 22%;background:var(--wire);border-radius:1px}
+
+  .w-line{display:block;height:.75cqw;background:var(--wire);border-radius:1px}
+  .w-line.soft{background:var(--wire-soft)}
+  .w-90{width:90%}.w-80{width:80%}.w-70{width:70%}.w-60{width:60%}.w-50{width:50%}.w-40{width:40%}.w-30{width:30%}
+
+  .w-status{display:flex;align-items:center;gap:1.1cqw;height:1.6cqw}
+  .w-status::before{content:"";width:.35cqw;height:1.8cqw;background:var(--accent)}
+  .w-status .w-line{height:.7cqw}
+
+  .w-cta{
+    display:inline-flex;align-items:center;justify-content:center;
+    height:3.4cqw;padding:0 2.2cqw;background:var(--accent);border-radius:2px;
+    font-family:var(--font-text);font-size:1.15cqw;font-weight:600;color:#120C08;white-space:nowrap;
+  }
+  .w-ghost{align-self:center;font-family:var(--font-mono);font-size:1cqw;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:.3cqw}
+
+  .w-img{
+    position:relative;background:var(--wire-soft);border:1px dashed var(--line);border-radius:4px;
+    display:grid;place-items:center;overflow:hidden;
+  }
+  .w-img span{font-family:var(--font-mono);font-size:1cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:center;line-height:1.8}
+  .w-img::after{
+    content:"";position:absolute;left:14%;right:14%;top:18%;bottom:18%;
+    border:1px solid rgba(244,233,220,.10);border-radius:50% 50% 46% 46%;
+  }
+
+  /* ---- A ---- */
+  .a-body{display:grid;grid-template-columns:1.15fr .85fr;gap:3.4cqw;align-items:center;flex:1;padding:1.5cqw 0}
+  .a-copy{display:flex;flex-direction:column;gap:1.5cqw}
+  .a-head{font-family:var(--font-display);font-weight:500;font-size:5.6cqw;line-height:.98;text-transform:uppercase;letter-spacing:.01em;color:var(--text)}
+  .a-sub{display:flex;flex-direction:column;gap:.55cqw;margin-top:.6cqw}
+  .a-actions{display:flex;align-items:center;gap:2.4cqw;margin-top:1.2cqw}
+  .a-img{height:100%;min-height:34cqw}
+
+  /* ---- B ---- */
+  .b-head{
+    margin-top:5cqw;font-family:var(--font-display);font-weight:500;
+    font-size:6.6cqw;line-height:.95;text-transform:uppercase;letter-spacing:.01em;
+    width:66%;color:var(--text);
+  }
+  .b-head em{font-style:normal;color:var(--muted)}
+  .b-body{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;margin-top:auto;padding-bottom:.5cqw;width:64%}
+  .b-frame .w-nav{padding-right:31%}
+  .b-col{display:flex;flex-direction:column;gap:1cqw}
+  .b-col .w-line{height:.65cqw}
+  .b-col .w-cta{margin-top:1.4cqw;align-self:flex-start}
+  .b-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;border-top:1px solid var(--line);padding-top:1.2cqw;margin-top:2.4cqw;width:64%}
+  .b-spec{display:flex;flex-direction:column;gap:.6cqw}
+  .b-spec b{font-family:var(--font-mono);font-weight:500;font-size:.85cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .b-spec i{display:block;height:.55cqw;width:78%;background:var(--wire);border-radius:1px}
+  .b-img{
+    position:absolute;top:0;right:0;bottom:0;width:30%;z-index:0;
+    background:var(--wire-soft);border-left:1px solid var(--line);
+    display:grid;place-items:center;
+  }
+  .b-img::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--panel),transparent 26%)}
+  .b-img span{position:relative;font-family:var(--font-mono);font-size:1cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);writing-mode:vertical-rl}
+  .b-status{display:none}
+
+  /* ---- C ---- */
+  .c-img{
+    position:absolute;top:0;right:0;bottom:0;width:52%;z-index:0;
+    background:var(--wire-soft);border-left:1px solid var(--line);
+    display:grid;place-items:center;
+  }
+  .c-img::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--panel) 0,transparent 22%)}
+  .c-img span{position:relative;font-family:var(--font-mono);font-size:1cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .c-copy{position:relative;z-index:1;margin-top:auto;width:56%;padding-bottom:1cqw;display:flex;flex-direction:column;gap:1.6cqw}
+  .c-frame .w-nav{padding-right:52%}
+  .c-head{font-family:var(--font-display);font-weight:500;font-size:6.2cqw;line-height:.96;text-transform:uppercase;letter-spacing:.01em;color:var(--text)}
+  .c-price-row{display:flex;align-items:flex-end;gap:2.6cqw;border-top:1px solid var(--line);padding-top:1.6cqw}
+  .c-price{font-family:var(--font-display);font-weight:500;font-size:4.4cqw;line-height:.9;color:var(--text)}
+  .c-price small{display:block;font-family:var(--font-mono);font-size:.85cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:.6cqw}
+  .c-actions{display:flex;flex-direction:column;gap:1.1cqw;margin-bottom:.4cqw}
+  .c-status{display:flex;align-items:center;gap:1cqw;font-family:var(--font-mono);font-size:.95cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .c-status::before{content:"";width:2.6cqw;height:1px;background:var(--accent)}
+
+  /* ---- заметки ---- */
+  .notes{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:24px}
+  .note{border-top:1px solid var(--line);padding-top:14px}
+  .note b{display:block;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+  .note p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+  .note.strong b{color:var(--accent)}
+  @media(max-width:900px){.notes{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.notes{grid-template-columns:1fr}.sk-head{grid-template-columns:1fr}.sk-tag{width:40px;height:40px;font-size:20px}}
+
+  .final{border-top:1px solid var(--line);padding:48px 0 64px}
+  .final .panel{border:1px solid var(--line);border-radius:8px;padding:28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .final p{margin:0;color:var(--muted);max-width:62ch}
+  .final b{color:var(--text)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">QUINI<b>TOP</b></div>
+    <div class="mono">Эскизы · первый экран · 02.12.2026</div>
+  </div>
+</header>
+
+<main>
+  <section class="head">
+    <div class="wrap">
+      <div class="kicker">Шаг 3 из 5 · до макета</div>
+      <h1>Три эскиза первого экрана</h1>
+      <p>Один и тот же контент, три композиции. Смотри на порядок: что видно первым, где лицо, где цена, куда ведёт глаз. Детали и цвета здесь не финальные.</p>
+      <div class="legend">
+        <span><i></i>текст / блок</span>
+        <span><i class="img-key"></i>портрет</span>
+        <span><i class="cta-key"></i>действие</span>
+        <span>пунктир — границы кадра</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- A -->
+  <section class="sketch">
+    <div class="wrap">
+      <div class="sk-head">
+        <div class="sk-tag">A</div>
+        <div>
+          <h2>Баннер</h2>
+          <p>Прямое продолжение бота: слева статус, заголовок и кнопка, справа портрет в карточке. Минимум риска, максимум узнаваемости.</p>
+        </div>
+      </div>
+
+      <div class="canvas" role="img" aria-label="Эскиз A: текст слева, портрет справа в карточке">
+        <div class="frame">
+          <div class="w-nav">
+            <div class="w-logo"></div>
+            <div class="w-links"><i></i><i></i><i></i><i></i></div>
+            <div class="w-btn-sm"></div>
+          </div>
+          <div class="a-body">
+            <div class="a-copy">
+              <div class="w-status"><span class="w-line w-40"></span><span class="w-line w-30"></span></div>
+              <div class="a-head">Приватный<br>интернет</div>
+              <div class="a-sub"><span class="w-line w-90"></span><span class="w-line w-70"></span></div>
+              <div class="a-actions">
+                <div class="w-cta">Открыть в Telegram</div>
+                <div class="w-ghost">Тарифы</div>
+              </div>
+            </div>
+            <div class="w-img a-img"><span>портрет<br>4:5</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="note strong"><b>Идея</b><p>Экран как баннер в боте: тот же порядок, тот же тон. Человек узнаёт бренд с первого кадра.</p></div>
+        <div class="note"><b>Сильные</b><p>Лицо крупно, заголовок читается сразу, CTA на привычном месте. Легко собрать и на телефоне.</p></div>
+        <div class="note"><b>Риск</b><p>Похоже на обычный лендинг. Мало воздуха, портрет выглядит вставленной картинкой.</p></div>
+        <div class="note"><b>Взгляд</b><p>Статус → заголовок → лицо → кнопка. Цена внизу, её найдут позже.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="sketch">
+    <div class="wrap">
+      <div class="sk-head">
+        <div class="sk-tag">B</div>
+        <div>
+          <h2>Терминал</h2>
+          <p>Заголовок во всю ширину, портрет узкой полосой у правого края, характеристики внизу. Больше типографики и воздуха, меньше карточки.</p>
+        </div>
+      </div>
+
+      <div class="canvas" role="img" aria-label="Эскиз B: заголовок во всю ширину, портрет полосой справа">
+        <div class="b-img"><span>портрет · полоса</span></div>
+        <div class="frame b-frame">
+          <div class="w-nav">
+            <div class="w-logo"></div>
+            <div class="w-links"><i></i><i></i><i></i><i></i></div>
+            <div class="w-btn-sm"></div>
+          </div>
+          <div class="b-head">Тихий<br><em>интернет</em></div>
+          <div class="b-body">
+            <div class="b-col">
+              <span class="w-line w-90"></span>
+              <span class="w-line w-70"></span>
+              <div class="w-cta">Открыть в Telegram</div>
+            </div>
+            <div class="b-col">
+              <span class="w-line w-80 soft"></span>
+              <span class="w-line w-60 soft"></span>
+              <span class="w-line w-50 soft"></span>
+            </div>
+          </div>
+          <div class="b-specs">
+            <div class="b-spec"><b>Скорость</b><i></i></div>
+            <div class="b-spec"><b>Устройства</b><i></i></div>
+            <div class="b-spec"><b>Страны</b><i></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="note strong"><b>Идея</b><p>Экран как терминал: крупная типографика, служебные метки, портрет на краю. Бренд звучит технично.</p></div>
+        <div class="note"><b>Сильные</b><p>Сильный заголовок, много воздуха, хорошо смотрится на широком экране. Не похоже на конкурентов.</p></div>
+        <div class="note"><b>Риск</b><p>Лицо меньше, эмоция слабее. Если заголовок не сработает, экран станет пустым.</p></div>
+        <div class="note"><b>Взгляд</b><p>Заголовок → полоса с портретом → кнопка → характеристики. Цена появляется ниже.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="sketch">
+    <div class="wrap">
+      <div class="sk-head">
+        <div class="sk-tag">C</div>
+        <div>
+          <h2>Постер</h2>
+          <p>Портрет во всю высоту справа, заголовок и цена внизу слева. Эмоция и цена в одном кадре, экран ближе к афише.</p>
+        </div>
+      </div>
+
+      <div class="canvas" role="img" aria-label="Эскиз C: портрет во всю высоту справа, заголовок и цена внизу">
+        <div class="c-img"><span>портрет · во всю высоту</span></div>
+        <div class="frame c-frame">
+          <div class="w-nav">
+            <div class="w-logo"></div>
+            <div class="w-links"><i></i><i></i><i></i></div>
+          </div>
+          <div class="c-copy">
+            <div class="c-status">статус · сеть доступна</div>
+            <div class="c-head">Приватный<br>интернет</div>
+            <div class="c-price-row">
+              <div class="c-price">200 ₽<small>в месяц</small></div>
+              <div class="c-actions">
+                <div class="w-cta">Открыть в Telegram</div>
+                <div class="w-ghost">Все тарифы</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="note strong"><b>Идея</b><p>Афиша: лицо занимает полкадра, текст и цена стоят внизу. Сайт продаёт настроение и сразу показывает цену.</p></div>
+        <div class="note"><b>Сильные</b><p>Максимум эмоции, цена видна без скролла, сильный первый кадр для соцсетей.</p></div>
+        <div class="note"><b>Риск</b><p>Цена спорит с заголовком. На телефоне портрет придётся кадрировать сильнее.</p></div>
+        <div class="note"><b>Взгляд</b><p>Лицо → заголовок → цена → кнопка. Статус читается последним.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="panel">
+        <p><b>Можно собрать гибрид.</b> Например, композиция A, но с ценой и крупным портретом из C. Скажи букву или сочетание — соберу макет.</p>
+        <div class="brand">QUINI<b>TOP</b></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

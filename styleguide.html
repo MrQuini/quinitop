@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuiniTOP — страница стилей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ---------- ТОКЕНЫ ---------- */
+  :root{
+    --bg:#0B0908;
+    --bg-deep:#070505;
+    --surface:#141110;
+    --surface-alt:#1B1613;
+    --text:#F4E9DC;
+    --text-muted:#B09A87;
+    --text-faint:#97836F;
+    --border:#2B211C;
+    --border-strong:#43332B;
+    --accent:#EE7B33;
+    --accent-hover:#FF9450;
+    --accent-press:#C9611F;
+    --accent-bright:#FFB877;
+    --accent-soft:rgba(238,123,51,.12);
+    --success:#7FA974;
+    --error:#D2604F;
+
+    --font-display:"Oswald",Impact,sans-serif;
+    --font-text:"IBM Plex Sans",Arial,sans-serif;
+    --font-mono:"JetBrains Mono",Consolas,monospace;
+
+    --r-sm:2px;
+    --r-md:8px;
+
+    --dur-fast:120ms;
+    --dur-base:200ms;
+    --ease:cubic-bezier(.2,0,0,1);
+
+    --container:1520px;
+    --pad:24px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-text);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--accent);color:#120C08}
+
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--pad)}
+
+  /* ---------- ШАПКА ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:var(--bg);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:.06em;line-height:1}
+  .logo svg{width:20px;height:20px;flex:none}
+  .logo b{color:var(--accent);font-weight:600}
+  .logo.is-mono b{color:inherit}
+  .topbar-meta{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--text-muted);text-transform:uppercase;white-space:nowrap}
+  .topnav{display:flex;gap:20px;font-size:13px;color:var(--text-muted)}
+  .topnav a:hover{color:var(--text)}
+  @media(max-width:900px){.topnav{display:none}}
+
+  /* ---------- ОБЩЕЕ ---------- */
+  .label{
+    font-family:var(--font-mono);font-size:12px;line-height:1.2;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);
+  }
+  .label-accent{color:var(--accent-bright)}
+  h1,h2,h3{font-family:var(--font-display);font-weight:500;text-transform:uppercase;margin:0}
+  h1{font-size:clamp(44px,6vw,72px);line-height:1.0;letter-spacing:.01em}
+  h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:.01em}
+  h3{font-size:24px;line-height:1.25;letter-spacing:0}
+  p{margin:0 0 16px;max-width:62ch}
+  .lead{font-size:18px;line-height:1.6;color:var(--text-muted)}
+  .muted{color:var(--text-muted)}
+  .mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .rule{height:1px;background:var(--border);border:0;margin:0}
+
+  .sec{padding:80px 0;border-top:1px solid var(--border)}
+  .sec-head{display:grid;grid-template-columns:220px 1fr;gap:32px;margin-bottom:40px}
+  .sec-head p{margin:12px 0 0;color:var(--text-muted);max-width:58ch}
+  @media(max-width:900px){
+    .sec{padding:56px 0}
+    .sec-head{grid-template-columns:1fr;gap:8px}
+  }
+
+  /* ---------- ПЕРВЫЙ ЭКРАН ---------- */
+  .intro{padding:80px 0 72px}
+  .intro-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end}
+  .intro-copy{padding-bottom:8px}
+  .intro-copy h1{font-size:clamp(64px,9vw,132px);margin:16px 0 24px}
+  .intro-copy h1 span{color:var(--accent)}
+  .intro-copy .lead{max-width:44ch}
+  .intro-art{margin:0}
+  .intro-art img{
+    width:100%;aspect-ratio:4/3;object-fit:cover;object-position:58% 22%;
+    border-radius:var(--r-md);
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%);
+    mask-image:linear-gradient(to right,transparent 0,#000 16%);
+  }
+  .caption{margin-top:10px;font-family:var(--font-mono);font-size:11px;line-height:1.5;letter-spacing:.03em;color:var(--text-faint)}
+  @media(max-width:900px){
+    .intro{padding:40px 0}
+    .intro-grid{grid-template-columns:1fr;gap:32px}
+    .intro-art img{aspect-ratio:3/2;object-position:60% 20%;-webkit-mask-image:none;mask-image:none}
+  }
+  @media(max-width:480px){.topbar-meta{display:none}}
+
+  /* ---------- СТАТУС ---------- */
+  .status{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0 10px 14px;border-left:2px solid var(--accent);font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+  .status strong{color:var(--text);font-weight:500}
+  .status .sep{color:var(--border-strong)}
+  .status .accent{color:var(--accent-bright)}
+
+  /* ---------- ПАЛИТРА ---------- */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .swatch{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+  .chip{height:104px;border-bottom:1px solid var(--border)}
+  .swatch-body{padding:14px 16px 16px}
+  .swatch-name{font-size:14px;font-weight:600}
+  .swatch-hex{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-top:2px}
+  .swatch-use{font-size:13px;color:var(--text-faint);margin-top:8px;line-height:1.45}
+  .swatch-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  @media(max-width:1100px){.swatches{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.swatches,.swatch-pair{grid-template-columns:1fr}}
+
+  /* ---------- ТИПОГРАФИКА ---------- */
+  .type-row{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:28px 0;border-top:1px solid var(--border);align-items:baseline}
+  .type-row:first-child{border-top:0;padding-top:0}
+  .type-meta{font-family:var(--font-mono);font-size:11px;line-height:1.6;letter-spacing:.05em;text-transform:uppercase;color:var(--text-faint)}
+  .type-meta b{display:block;color:var(--text-muted);font-weight:500}
+  .display{font-family:var(--font-display);font-size:clamp(56px,7vw,96px);line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+  .h1{font-family:var(--font-display);font-size:clamp(36px,4.6vw,64px);line-height:1;text-transform:uppercase;letter-spacing:.01em}
+  .h2{font-family:var(--font-display);font-size:clamp(28px,3vw,40px);line-height:1.1;text-transform:uppercase;letter-spacing:.01em}
+  .h3{font-family:var(--font-display);font-size:24px;line-height:1.25;text-transform:uppercase}
+  .body-l{font-size:18px;line-height:1.6;max-width:34ch}
+  .body-s{font-size:14px;line-height:1.5;max-width:52ch}
+  .label-sample{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-bright)}
+  @media(max-width:900px){.type-row{grid-template-columns:1fr;gap:8px}}
+
+  /* ---------- СЕТКА ---------- */
+  .grid-demo{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .grid-demo span{height:64px;background:var(--accent-soft);border:1px solid rgba(238,123,51,.25);border-radius:var(--r-sm)}
+  .space-scale{display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px;margin-top:24px}
+  .space-item{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);text-align:center}
+  .space-item i{display:block;background:var(--border-strong);margin-bottom:8px}
+
+  /* ---------- КНОПКИ ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    height:52px;padding:0 24px;border:1px solid transparent;border-radius:var(--r-sm);
+    font-family:var(--font-text);font-size:15px;font-weight:600;letter-spacing:.02em;
+    cursor:pointer;transition:background var(--dur-base) var(--ease),border-color var(--dur-base) var(--ease),color var(--dur-base) var(--ease);
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--accent);color:#120C08}
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-primary:active{background:var(--accent-press)}
+  .btn-secondary{background:transparent;color:var(--text);border-color:var(--border-strong)}
+  .btn-secondary:hover{background:var(--surface-alt);border-color:var(--text-faint)}
+  .btn-ghost{background:transparent;color:var(--text-muted);padding:0 12px}
+  .btn-ghost:hover{color:var(--text)}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn[disabled]{opacity:.4;cursor:not-allowed}
+  .btn .icon{width:18px;height:18px;flex:none}
+
+  .btn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .btn-cell{border:1px solid var(--border);border-radius:var(--r-md);padding:24px;background:var(--surface)}
+  .btn-cell .label{display:block;margin-bottom:16px}
+  .btn-cell small{display:block;margin-top:12px;font-size:12px;color:var(--text-faint);line-height:1.45}
+  @media(max-width:900px){.btn-grid{grid-template-columns:1fr}}
+
+  .table-scroll{overflow-x:auto;margin-top:24px}
+  .state-table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px;min-width:560px}
+  @media(max-width:900px){.table-scroll{margin-top:16px}}
+  .state-table th{text-align:left;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);font-weight:500;padding:0 0 12px}
+  .state-table td{padding:14px 0;border-top:1px solid var(--border);color:var(--text-muted);vertical-align:middle}
+  .state-table td:first-child{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--text)}
+  .state-table .btn{height:40px;padding:0 18px;font-size:13px}
+
+  .spinner{width:16px;height:16px;border:2px solid rgba(18,12,8,.3);border-top-color:#120C08;border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){
+    .spinner{animation-duration:2.4s}
+    html{scroll-behavior:auto}
+    *{transition-duration:1ms !important}
+  }
+
+  /* ---------- ФОРМЫ ---------- */
+  .form-demo{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .field label{display:block;font-size:13px;color:var(--text-muted);margin-bottom:8px}
+  .field input{
+    width:100%;height:48px;padding:0 14px;background:var(--surface);
+    border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);
+    font-family:var(--font-text);font-size:15px;
+  }
+  .field input::placeholder{color:var(--text-faint)}
+  .field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .field .hint{font-size:13px;color:var(--text-faint);margin-top:8px;line-height:1.45}
+  .field.is-error input{border-color:var(--error)}
+  .field.is-error .hint{color:var(--error)}
+  .field.is-disabled input{opacity:.4;cursor:not-allowed}
+  @media(max-width:900px){.form-demo{grid-template-columns:1fr}}
+
+  /* ---------- КОМПОНЕНТЫ ---------- */
+  .comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .panel{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:28px}
+  .panel > .label{display:block;margin-bottom:24px}
+  @media(max-width:900px){.comp-grid{grid-template-columns:1fr}}
+
+  .spec{width:100%}
+  .spec-row{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--border)}
+  .spec-row:last-child{border-bottom:0}
+  .spec-key{font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-faint)}
+  .spec-val{font-size:15px;text-align:right}
+
+  .plan{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:28px;display:flex;flex-direction:column;gap:20px}
+  .plan-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .plan-price{font-family:var(--font-display);font-size:48px;line-height:1;text-transform:uppercase}
+  .plan-price small{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--text-muted);margin-left:6px}
+  .plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;color:var(--text-muted)}
+  .plan li{display:flex;gap:10px;align-items:flex-start}
+  .plan li::before{content:"—";color:var(--accent);flex:none}
+  .plan .btn{width:100%;margin-top:auto}
+
+  .faq{border-top:1px solid var(--border)}
+  .faq details{border-bottom:1px solid var(--border)}
+  .faq summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding:20px 0;font-size:17px;color:var(--text);
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--font-mono);font-size:18px;color:var(--accent);line-height:1}
+  .faq details[open] summary::after{content:"−"}
+  .faq details p{margin:0 0 20px;color:var(--text-muted);font-size:15px;max-width:70ch}
+
+  .notice{border-left:2px solid var(--accent);background:var(--accent-soft);padding:16px 20px;border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:14px;color:var(--text)}
+  .notice .label{display:block;margin-bottom:6px;color:var(--accent-bright)}
+
+  /* ---------- ФОТО ---------- */
+  .photo-demo{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:center}
+  .photo-demo figure{margin:0}
+  .photo-demo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:55% 24%;border-radius:var(--r-md)}
+  .photo-rules{display:grid;gap:0}
+  .photo-rules .spec-row{padding:16px 0}
+  @media(max-width:900px){.photo-demo{grid-template-columns:1fr}}
+
+  /* ---------- ДО / НЕ ---------- */
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .dd-box{border:1px solid var(--border);border-radius:var(--r-md);padding:24px;background:var(--surface)}
+  .dd-box h4{margin:0 0 16px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .dd-box.yes h4{color:var(--success)}
+  .dd-box.no h4{color:var(--error)}
+  .dd-box ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15px;color:var(--text-muted)}
+  .dd-box li{padding-left:22px;position:relative;line-height:1.5}
+  .dd-box.yes li::before{content:"+";position:absolute;left:0;color:var(--success);font-family:var(--font-mono)}
+  .dd-box.no li::before{content:"−";position:absolute;left:0;color:var(--error);font-family:var(--font-mono)}
+  @media(max-width:900px){.dd{grid-template-columns:1fr}}
+
+  /* ---------- ЧЕК-ЛИСТ ---------- */
+  .checklist{display:grid;gap:0;border-top:1px solid var(--border)}
+  .check-row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--text-muted)}
+  .check-row span{font-family:var(--font-mono);font-size:12px;color:var(--accent);flex:none}
+  .check-row b{color:var(--text);font-weight:500}
+
+  .footer{border-top:1px solid var(--border);padding:40px 0 56px;background:var(--bg-deep)}
+  .footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+  .footer .mono{color:var(--text-faint)}
+</style>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="QuiniTOP">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="13" rx="1.5"/>
+        <path d="M8 21h8M12 17v4M6.5 8.5h7"/>
+      </svg>
+      <span>QUINI<b>TOP</b></span>
+    </a>
+    <nav class="topnav" aria-label="Разделы">
+      <a href="#palette">Палитра</a>
+      <a href="#type">Типографика</a>
+      <a href="#buttons">Кнопки</a>
+      <a href="#components">Компоненты</a>
+      <a href="#photo">Фото</a>
+    </nav>
+    <div class="topbar-meta">Style system · v0.1</div>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <div class="label label-accent">Страница стилей · 02.12.2026</div>
+        <h1>QUINI<span>TOP</span></h1>
+        <p class="lead">Приватный интернет. Тёмный экран, тёплый свет, один оранжевый акцент. Стиль продолжает баннеры Telegram-бота.</p>
+        <div class="status">
+          <span>Статус: <strong>сеть доступна</strong></span>
+          <span class="sep">·</span>
+          <span>Германия</span>
+          <span class="sep">·</span>
+          <span class="accent">200 ₽ / мес</span>
+        </div>
+      </div>
+      <figure class="intro-art">
+        <img src="img/lane-cut-hero.webp" alt="Портрет Лейн на тёмном фоне" width="998" height="992">
+        <figcaption class="caption">Фото: Лейн, вырезанный портрет, тёплый грейд (lain, pinterest)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 01 ПАЛИТРА -->
+  <section class="sec" id="palette">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">01 / Палитра</div>
+        <div>
+          <h2>Цвет</h2>
+          <p>Тёплый чёрный вместо холодного. Второй план — коричневый, а не серый. Оранжевый только на действии и метках.</p>
+        </div>
+      </div>
+
+      <div class="swatches">
+        <div class="swatch">
+          <div class="chip" style="background:#0B0908"></div>
+          <div class="swatch-body"><div class="swatch-name">Фон</div><div class="swatch-hex">#0B0908</div><div class="swatch-use">Основной фон страницы</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#141110"></div>
+          <div class="swatch-body"><div class="swatch-name">Поверхность</div><div class="swatch-hex">#141110</div><div class="swatch-use">Карточки, поля</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#1B1613"></div>
+          <div class="swatch-body"><div class="swatch-name">Второй план</div><div class="swatch-hex">#1B1613</div><div class="swatch-use">Hover строк, плашки</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#2B211C"></div>
+          <div class="swatch-body"><div class="swatch-name">Граница</div><div class="swatch-hex">#2B211C</div><div class="swatch-use">Разделители, рамки</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#F4E9DC"></div>
+          <div class="swatch-body"><div class="swatch-name">Текст</div><div class="swatch-hex">#F4E9DC</div><div class="swatch-use">Заголовки и текст · 15.8:1</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#B09A87"></div>
+          <div class="swatch-body"><div class="swatch-name">Текст второй</div><div class="swatch-hex">#B09A87</div><div class="swatch-use">Подписи · 7.1:1</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#97836F"></div>
+          <div class="swatch-body"><div class="swatch-name">Текст тихий</div><div class="swatch-hex">#97836F</div><div class="swatch-use">Служебные подписи · 5.1:1</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#43332B"></div>
+          <div class="swatch-body"><div class="swatch-name">Граница сильная</div><div class="swatch-hex">#43332B</div><div class="swatch-use">Активная рамка, hover</div></div>
+        </div>
+      </div>
+
+      <div class="swatch-pair">
+        <div class="swatch">
+          <div class="chip" style="background:#EE7B33"></div>
+          <div class="swatch-body">
+            <div class="swatch-name">Акцент</div>
+            <div class="swatch-hex">#EE7B33 · hover #FF9450 · press #C9611F</div>
+            <div class="swatch-use">Главное действие, одна кнопка на экран. Контраст к фону 7.0:1, тёмный текст на акценте 7.0:1.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#FFB877"></div>
+          <div class="swatch-body">
+            <div class="swatch-name">Акцент светлый</div>
+            <div class="swatch-hex">#FFB877</div>
+            <div class="swatch-use">Тонкая линия, мелкие метки, статус. Не для длинного текста.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="swatch-pair" style="margin-top:16px">
+        <div class="swatch">
+          <div class="chip" style="background:#7FA974"></div>
+          <div class="swatch-body"><div class="swatch-name">Подтверждение</div><div class="swatch-hex">#7FA974</div><div class="swatch-use">Успешная оплата, активный статус</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#D2604F"></div>
+          <div class="swatch-body"><div class="swatch-name">Ошибка</div><div class="swatch-hex">#D2604F</div><div class="swatch-use">Ошибка формы, необратимое действие</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 ТИПОГРАФИКА -->
+  <section class="sec" id="type">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">02 / Типографика</div>
+        <div>
+          <h2>Шрифт</h2>
+          <p>Oswald держит капс и цифры цен. IBM Plex Sans — текст и интерфейс. JetBrains Mono — метки и характеристики. Больше гарнитур нет.</p>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta"><b>Oswald 500</b>Display<br>96 / 0.95<br>капс, 0.01em</div>
+        <div class="display">Тихий интернет</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>Oswald 500</b>H1<br>64 / 1.0<br>капс</div>
+        <div class="h1">Приватность без лишних глаз</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>Oswald 500</b>H2<br>40 / 1.1</div>
+        <div class="h2">Одна подписка на все устройства</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>Oswald 500</b>H3<br>24 / 1.25</div>
+        <div class="h3">Скорость, которая не мешает</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>IBM Plex Sans 400</b>Body L<br>18 / 1.6</div>
+        <div class="body-l">Сайт объясняет, что даёт QuiniTOP, и уводит в Telegram. Оплата и подключение остаются в боте.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>IBM Plex Sans 400</b>Body<br>16 / 1.6</div>
+        <div class="body-s">Короткие фразы, конкретные обещания. Без «бесшовно» и «в один клик». Строка 52–66 символов.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>JetBrains Mono 500</b>Label<br>12 / 1.2<br>0.06em</div>
+        <div class="label-sample">Статус: сеть доступна · Германия · 200 ₽ / мес</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 СЕТКА -->
+  <section class="sec" id="grid">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">03 / Сетка</div>
+        <div>
+          <h2>Сетка и воздух</h2>
+          <p>Контейнер 1520 px, поля 24 px. Ширина используется: ограничивается строка текста, а не страница.</p>
+        </div>
+      </div>
+
+      <div class="grid-demo" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="space-scale" aria-label="Шкала отступов">
+        <div class="space-item"><i style="width:4px;height:4px"></i>4</div>
+        <div class="space-item"><i style="width:8px;height:8px"></i>8</div>
+        <div class="space-item"><i style="width:12px;height:12px"></i>12</div>
+        <div class="space-item"><i style="width:16px;height:16px"></i>16</div>
+        <div class="space-item"><i style="width:24px;height:24px"></i>24</div>
+        <div class="space-item"><i style="width:32px;height:32px"></i>32</div>
+        <div class="space-item"><i style="width:48px;height:48px"></i>48</div>
+        <div class="space-item"><i style="width:64px;height:64px"></i>64</div>
+        <div class="space-item"><i style="width:96px;height:96px"></i>96</div>
+        <div class="space-item"><i style="width:128px;height:128px"></i>128</div>
+      </div>
+
+      <div class="comp-grid" style="margin-top:40px">
+        <div class="panel">
+          <span class="label">Радиусы</span>
+          <div class="spec">
+            <div class="spec-row"><span class="spec-key">r-sm · 2 px</span><span class="spec-val">кнопки, поля, бейджи</span></div>
+            <div class="spec-row"><span class="spec-key">r-md · 8 px</span><span class="spec-val">карточки, изображения</span></div>
+            <div class="spec-row"><span class="spec-key">full · 999 px</span><span class="spec-val">только аватар</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <span class="label">Движение</span>
+          <div class="spec">
+            <div class="spec-row"><span class="spec-key">fast · 120 ms</span><span class="spec-val">цвет, рамка</span></div>
+            <div class="spec-row"><span class="spec-key">base · 200 ms</span><span class="spec-val">кнопки, ссылки</span></div>
+            <div class="spec-row"><span class="spec-key">ease</span><span class="spec-val">cubic-bezier(.2, 0, 0, 1)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 КНОПКИ -->
+  <section class="sec" id="buttons">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">04 / Кнопки</div>
+        <div>
+          <h2>Действие</h2>
+          <p>Одна главная кнопка на экран. Высота 52 px, радиус 2 px, вес 600. Все состояния нарисованы.</p>
+        </div>
+      </div>
+
+      <div class="btn-grid">
+        <div class="btn-cell">
+          <span class="label">Primary</span>
+          <button class="btn btn-primary" type="button">
+            Открыть в Telegram
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <small>Главное действие страницы. Тёмный текст на оранжевом, 7.0:1.</small>
+        </div>
+        <div class="btn-cell">
+          <span class="label">Secondary</span>
+          <button class="btn btn-secondary" type="button">Посмотреть тарифы</button>
+          <small>Второе по важности. Прозрачный фон, рамка 1 px.</small>
+        </div>
+        <div class="btn-cell">
+          <span class="label">Ghost</span>
+          <button class="btn btn-ghost" type="button">Инструкция подключения →</button>
+          <small>Третьестепенное, внутри текста.</small>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+      <table class="state-table">
+        <thead>
+          <tr><th>Состояние</th><th>Вид</th><th>Правило</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>default</td>
+            <td><button class="btn btn-primary" type="button">Открыть в Telegram</button></td>
+            <td>базовый вид</td>
+          </tr>
+          <tr>
+            <td>hover</td>
+            <td><button class="btn btn-primary" type="button" style="background:var(--accent-hover)">Открыть в Telegram</button></td>
+            <td>фон светлее на 10%, без масштаба</td>
+          </tr>
+          <tr>
+            <td>focus-visible</td>
+            <td><button class="btn btn-primary" type="button" style="outline:2px solid var(--accent);outline-offset:2px">Открыть в Telegram</button></td>
+            <td>рамка 2 px с отступом 2 px</td>
+          </tr>
+          <tr>
+            <td>active</td>
+            <td><button class="btn btn-primary" type="button" style="background:var(--accent-press)">Открыть в Telegram</button></td>
+            <td>темнее hover</td>
+          </tr>
+          <tr>
+            <td>loading</td>
+            <td><button class="btn btn-primary" type="button" aria-busy="true"><span class="spinner"></span>Открываем</button></td>
+            <td>спиннер 16 px, текст не прыгает</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td><button class="btn btn-primary" type="button" disabled>Открыть в Telegram</button></td>
+            <td>40% прозрачности, not-allowed</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ФОРМЫ -->
+  <section class="sec" id="forms">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">05 / Поля</div>
+        <div>
+          <h2>Формы</h2>
+          <p>Поле 48 px, рамка 1 px, label сверху. Ошибка — цвет, текст и подсказка, а не только красная рамка.</p>
+        </div>
+      </div>
+
+      <div class="form-demo">
+        <div class="field">
+          <label for="f1">Email</label>
+          <input id="f1" type="email" placeholder="you@example.com">
+          <div class="hint">Пришлём ключ и инструкцию</div>
+        </div>
+        <div class="field is-error">
+          <label for="f2">Промокод</label>
+          <input id="f2" type="text" value="QUINI-000" aria-invalid="true">
+          <div class="hint">Такого промокода нет. Проверьте написание.</div>
+        </div>
+        <div class="field is-disabled">
+          <label for="f3">Способ оплаты</label>
+          <input id="f3" type="text" value="Выбирается в боте" disabled>
+          <div class="hint">Поле недоступно на этом шаге</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 КОМПОНЕНТЫ -->
+  <section class="sec" id="components">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">06 / Компоненты</div>
+        <div>
+          <h2>Блоки страницы</h2>
+          <p>Карточки без теней и подъёма. Иерархия — линиями, отступами и типографикой.</p>
+        </div>
+      </div>
+
+      <div class="comp-grid">
+        <div class="panel">
+          <span class="label">Статус-строка</span>
+          <div class="status">
+            <span>Статус: <strong>активен</strong></span>
+            <span class="sep">·</span>
+            <span>Германия</span>
+            <span class="sep">·</span>
+            <span class="accent">200 ₽ / мес</span>
+          </div>
+          <p class="body-s" style="margin-top:24px;color:var(--text-muted)">Деталь мира, а не индикатор. Без пульсации и свечения.</p>
+        </div>
+
+        <div class="panel">
+          <span class="label">Характеристики</span>
+          <div class="spec">
+            <div class="spec-row"><span class="spec-key">Скорость</span><span class="spec-val">Без просадок</span></div>
+            <div class="spec-row"><span class="spec-key">Видео и игры</span><span class="spec-val">Да</span></div>
+            <div class="spec-row"><span class="spec-key">Устройства</span><span class="spec-val">Несколько</span></div>
+            <div class="spec-row"><span class="spec-key">Страны</span><span class="spec-val">Германия и другие</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="label">Тариф</span>
+          <div class="plan">
+            <div class="plan-top">
+              <div>
+                <div class="label" style="margin-bottom:8px">30 дней</div>
+                <div class="plan-price">200 ₽<small>/ мес</small></div>
+              </div>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg>
+            </div>
+            <ul>
+              <li>Одна подписка на все ваши устройства</li>
+              <li>Оплата картой и СБП</li>
+              <li>Поддержка в Telegram</li>
+            </ul>
+            <button class="btn btn-primary" type="button">Оформить в боте</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="label">Уведомление</span>
+          <div class="notice">
+            <span class="label">Статус</span>
+            Оплата прошла. Ключ и инструкция уже в Telegram.
+          </div>
+          <p class="body-s" style="margin-top:24px;color:var(--text-muted)">Плашка нужна только для результата действия. Постоянные блоки «мы лучшие» не используем.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:24px">
+        <div class="label" style="margin-bottom:16px">FAQ</div>
+        <div class="faq">
+          <details open>
+            <summary>Сколько устройств можно подключить?</summary>
+            <p>Одна подписка закрывает телефон, ноутбук и компьютер. Точный лимит и настройку показывает бот.</p>
+          </details>
+          <details>
+            <summary>Насколько это быстро?</summary>
+            <p>Скорости хватает на видео и игры. Если что-то проседает, напишите в поддержку: разберёмся.</p>
+          </details>
+          <details>
+            <summary>Как оплатить?</summary>
+            <p>Картой или через СБП. Оплата и продление живут в Telegram-боте, на сайте только тарифы.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 ФОТО -->
+  <section class="sec" id="photo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">07 / Фото</div>
+        <div>
+          <h2>Портрет</h2>
+          <p>Арт вырезан с фона и стоит на тёплом чёрном без рамки. Подпись под кадром с английским запросом.</p>
+        </div>
+      </div>
+
+      <div class="photo-demo">
+        <figure>
+          <img src="img/lane-cut-hero.webp" alt="Портрет Лейн, тёплый оранжевый свет" width="998" height="992">
+          <figcaption class="caption">Фото: Лейн, вырезанный портрет, тёплый грейд (lain, pinterest)</figcaption>
+        </figure>
+        <div class="photo-rules">
+          <div class="spec">
+            <div class="spec-row"><span class="spec-key">Формат</span><span class="spec-val">PNG/WebP с альфой</span></div>
+            <div class="spec-row"><span class="spec-key">Пропорции</span><span class="spec-val">1:1 портрет · 3:4 финал</span></div>
+            <div class="spec-row"><span class="spec-key">Кадрирование</span><span class="spec-val">object-fit: contain, правый низ</span></div>
+            <div class="spec-row"><span class="spec-key">Радиус</span><span class="spec-val">0, без рамки</span></div>
+            <div class="spec-row"><span class="spec-key">Свет</span><span class="spec-val">один тёплый источник</span></div>
+            <div class="spec-row"><span class="spec-key">Фон</span><span class="spec-val">альфа + маска снизу</span></div>
+          </div>
+          <p class="body-s" style="margin-top:24px;color:var(--text-muted)">Маска гасит только нижний край, чтобы плечи уходили в фон. Слева портрет не маскируется: край силуэта остаётся чётким. Тёплый грейд накладывается на вырезанный PNG, иначе лицо уходит в серый.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 ТЕКСТ -->
+  <section class="sec" id="copy">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">08 / Текст</div>
+        <div>
+          <h2>Как пишем</h2>
+          <p>Коротко и по делу. Конкретное действие вместо обещаний. Без машинных оборотов и пафоса.</p>
+        </div>
+      </div>
+
+      <div class="dd">
+        <div class="dd-box yes">
+          <h4>Да</h4>
+          <ul>
+            <li>«Приватный интернет. Без лишних глаз.»</li>
+            <li>«Скорость без просадок: видео и игры идут ровно.»</li>
+            <li>«Одна подписка на телефон, ноутбук и ПК.»</li>
+            <li>«Оплата картой и СБП. Продление в боте.»</li>
+            <li>«Напишите в поддержку, ответит человек.»</li>
+          </ul>
+        </div>
+        <div class="dd-box no">
+          <h4>Нет</h4>
+          <ul>
+            <li>Названия категории и любых ограничений.</li>
+            <li>«Анонимность», «невидимость», «доступ ко всему».</li>
+            <li>«Бесшовно», «в один клик», «как никогда раньше».</li>
+            <li>Выдуманных цифр: 99,9%, 10 000 клиентов, 4.9★.</li>
+            <li>Трёх прилагательных подряд и эмодзи в тексте.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 УТВЕРЖДЕНИЕ -->
+  <section class="sec" id="approve">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">09 / Утверждение</div>
+        <div>
+          <h2>Что проверяем</h2>
+          <p>Если всё верно, говорите «утверждаю» — соберу лендинг по этой системе.</p>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <div class="check-row"><span>[ ]</span><div><b>Палитра</b> — тёплый чёрный, один оранжевый, без неона и градиентов</div></div>
+        <div class="check-row"><span>[ ]</span><div><b>Шрифты</b> — Oswald, IBM Plex Sans, JetBrains Mono</div></div>
+        <div class="check-row"><span>[ ]</span><div><b>Тон</b> — русский, короткие фразы, без слова-категории</div></div>
+        <div class="check-row"><span>[ ]</span><div><b>Портрет</b> — правая часть кадра, маска, подпись с запросом</div></div>
+        <div class="check-row"><span>[ ]</span><div><b>Кнопки</b> — 52 px, радиус 2 px, все состояния</div></div>
+        <div class="check-row"><span>[ ]</span><div><b>Тариф</b> — 200 ₽ / мес, остальные цены ждём от автора</div></div>
+      </div>
+
+      <div class="notice" style="margin-top:40px">
+        <span class="label">Дальше</span>
+        После утверждения: эскиз первого экрана и сетки, затем макет целиком. Правки — не больше двух кругов.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo is-mono" href="#top" aria-label="QuiniTOP">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="13" rx="1.5"/>
+        <path d="M8 21h8M12 17v4M6.5 8.5h7"/>
+      </svg>
+      <span>QUINITOP</span>
+    </a>
+    <div class="mono">Страница стилей · v0.1 · 02.12.2026</div>
+    <div class="mono">Проверить в 16 px · в один цвет · на телефоне</div>
+  </div>
+</footer>
+
+</body>
+</html>
